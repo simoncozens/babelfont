@@ -1,3 +1,4 @@
+import warnings
 import functools
 import logging
 from dataclasses import dataclass, field
@@ -264,3 +265,10 @@ class Font(_FontFields, BaseObject):
     def exported_glyphs(self) -> List[str]:
         """Return a list of glyph names that are marked for export."""
         return [g.name for g in self.glyphs if g.exported]
+
+    def exportedGlyphs(self) -> List[str]:
+        warnings.warn(
+            "exportedGlyphs is deprecated, use exported_glyphs instead",
+            DeprecationWarning,
+        )
+        return self.exported_glyphs()
