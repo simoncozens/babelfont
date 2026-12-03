@@ -183,8 +183,10 @@ class GlyphsThree(BaseConvertor):
         category = None
         if sc == "Ligature":
             category = "ligature"
-        if c == "Mark" and sc == "Nonspacing":
+        elif c == "Mark" and sc == "Nonspacing":
             category = "mark"
+        else:
+            category = "base"
         cp = self.get_codepoint(gglyph)
         exported = True
         if "export" in gglyph and gglyph.pop("export") == 0:
