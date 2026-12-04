@@ -34,7 +34,7 @@ read-ttf = [
     "fontfeatures >= 1.8.0",
 ]
 vfb = [
-    "vfbLib >=0.12.3",
+    "vfbLib >=0.12.4",
 ]
 
 [project.scripts]
