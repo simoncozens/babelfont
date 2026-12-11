@@ -3,7 +3,7 @@ import re
 import math
 import uuid
 
-import orjson
+import json
 from fontTools.misc.transform import Transform
 
 from babelfont import Axis, Glyph, Instance, Layer, Master, Node, Shape, Guide
@@ -29,7 +29,7 @@ class GlyphrStudio2(BaseConvertor):
     suffix = ".gs2"
 
     def _load(self):
-        self.gs2 = orjson.loads(open(self.filename).read())
+        self.gs2 = json.loads(open(self.filename).read())
         weight = int(self.gs2.get("settings", {}).get("font", {}).get("weight", 400))
 
         # Set up single master font

@@ -1,3 +1,5 @@
+import json
+
 from fontFeatures.feaLib import FeaParser
 from babelfont.convertors import BaseConvertor
 from babelfont import (
@@ -12,7 +14,6 @@ from babelfont import (
     Instance,
 )
 import uuid
-
 
 opentype_custom_parameters = {
     "typoAscender": ("OS/2", "sTypoAscender"),
@@ -163,7 +164,7 @@ class GSObject(BaseConvertor):
             category=category,
             exported=gglyph.export,
         )
-        g.production_name = gglyph.productionName 
+        g.production_name = gglyph.productionName
         for entry in [
             "case",
             "category",
@@ -207,11 +208,6 @@ class GSObject(BaseConvertor):
             (background,) = self._load_layer(layer.background, width=l.width)
             # If it doesn't have an ID, we need to generate one
             background.id = str(uuid.uuid1())
-            # XXX
-            # For some INSANE REASON orjson is serializing this to `True` in json,
-            # not `true`.
-            # background.isBackground = True
-            del background._master
 
             l.background = background.id
             returns.append(background)
@@ -390,7 +386,7 @@ def _maybesetformatspecific(item, glyphs, key):
             item._formatspecific["com.glyphsapp"] = {}
         value = getattr(glyphs, key)  # XXX
         try:
-            orjson.dumps(value)
+            json.dumps(value)
             item._formatspecific["com.glyphsapp"][key] = value
         except Exception:
             print("%s.%s cannot be serialized!" % (glyphs, key))

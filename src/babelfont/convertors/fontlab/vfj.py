@@ -2,7 +2,7 @@ import datetime
 import re
 import math
 
-import orjson
+import json
 from fontTools.misc.transform import Transform
 
 from babelfont import Axis, Glyph, Layer, Master, Node, Shape, Guide
@@ -14,7 +14,7 @@ class FontlabVFJ(BaseConvertor):
     suffix = ".vfj"
 
     def _load(self):
-        self.fontlab = orjson.loads(open(self.filename).read())["font"]
+        self.fontlab = json.loads(open(self.filename).read())["font"]
         self.known_transforms = {}
         self._load_axes()
         self._load_masters()

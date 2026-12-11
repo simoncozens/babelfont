@@ -1,6 +1,6 @@
 from dataclasses import dataclass, fields, field
 from typing import Union
-import orjson
+import json
 from collections import namedtuple
 import datetime
 
@@ -46,7 +46,7 @@ class I18NDictionary(dict):
 
     def write(self, stream, indent):
         if len(self.keys()) > 1:
-            stream.write(orjson.dumps(self))
+            stream.write(json.dumps(self).encode())
         else:
             stream.write('"{0}"'.format(self.get_default()).encode())
 
@@ -161,7 +161,7 @@ is exported not as `_formatspecific` but as a simple underscore (`_`).
         elif isinstance(v, datetime.datetime):
             stream.write('"{0}"'.format(v.__str__()).encode())
         else:
-            stream.write(orjson.dumps(v))
+            stream.write(json.dumps(v))
 
     def write(self, stream, indent=0):
         if not self._write_one_line:
@@ -197,12 +197,10 @@ is exported not as `_formatspecific` but as a simple underscore (`_`).
                 stream.write(b"  " * (indent + 1))
             stream.write(b'"_":')
             if self._write_one_line:
-                stream.write(orjson.dumps(self._formatspecific))
+                stream.write(json.dumps(self._formatspecific).encode())
             else:
                 stream.write(b"\n")
-                stream.write(
-                    orjson.dumps(self._formatspecific, option=orjson.OPT_INDENT_2)
-                )
+                stream.write(json.dumps(self._formatspecific, indent=2).encode())
 
         if not self._write_one_line:
             stream.write(b"\n")

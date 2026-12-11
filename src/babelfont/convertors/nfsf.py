@@ -2,9 +2,8 @@ from datetime import datetime
 from babelfont import Glyph, Layer, Node, Shape, Master, Guide, Anchor, Axis, Instance
 from babelfont.convertors import BaseConvertor
 from pathlib import Path
-import orjson
+import json
 import os
-
 
 # One would hope this would be easy.
 
@@ -14,7 +13,7 @@ class Babelfont(BaseConvertor):
 
     def _load_file(self, filename):
         contents = open(os.path.join(self.filename, filename), "r").read()
-        return orjson.loads(contents)
+        return json.loads(contents)
 
     def _load(self):
         names = self._load_file("names.json")
