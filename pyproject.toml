@@ -19,7 +19,7 @@ readme = "README.md"
 
 dependencies = [
     "fonttools >=4.68.0",
-    "ufoLib2 >=0.16.0",
+    "ufoLib2 >=0.19.1",
     "openstep-plist >=0.5.2",
     "ufomerge >=1.9.8", # Feature code subsetting used in dropUnexported filter
 ]
